@@ -9,3 +9,100 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@layer components {
+    .page-shell {
+        @apply mx-auto max-w-7xl space-y-4 sm:space-y-5;
+    }
+
+    .page-title {
+        @apply text-xl font-bold text-gray-900 sm:text-2xl;
+    }
+
+    .panel {
+        @apply rounded-xl bg-white shadow-sm sm:rounded-2xl;
+    }
+
+    .panel-padding {
+        @apply p-4 sm:p-6;
+    }
+
+    .form-actions {
+        @apply flex flex-col-reverse gap-3 sm:flex-row sm:justify-end;
+    }
+
+    .form-actions > a,
+    .form-actions > button {
+        @apply inline-flex w-full items-center justify-center sm:w-auto;
+    }
+
+    .responsive-table {
+        @apply overflow-hidden rounded-xl bg-white shadow-sm sm:rounded-2xl;
+    }
+
+    .responsive-table table {
+        @apply w-full text-left text-sm;
+    }
+
+    .responsive-table td,
+    .responsive-table th {
+        @apply align-top;
+    }
+
+    @media (max-width: 767px) {
+        .responsive-table {
+            @apply bg-transparent shadow-none;
+        }
+
+        .responsive-table table,
+        .responsive-table thead,
+        .responsive-table tbody,
+        .responsive-table tr,
+        .responsive-table td {
+            display: block;
+        }
+
+        .responsive-table thead {
+            @apply hidden;
+        }
+
+        .responsive-table tbody {
+            @apply space-y-3;
+        }
+
+        .responsive-table tr {
+            @apply rounded-xl bg-white p-4 shadow-sm;
+        }
+
+        .responsive-table td {
+            @apply flex items-start justify-between gap-4 px-0 py-2 text-right;
+        }
+
+        .responsive-table td:first-child {
+            @apply pt-0 text-left;
+        }
+
+        .responsive-table td:last-child {
+            @apply border-t border-gray-100 pt-3;
+        }
+
+        .responsive-table td::before {
+            content: attr(data-label);
+            @apply shrink-0 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-400;
+        }
+
+        .responsive-table td:first-child::before,
+        .responsive-table td.actions-cell::before {
+            content: none;
+        }
+
+        .responsive-table td.actions-cell {
+            @apply flex flex-wrap justify-end gap-2 text-right;
+        }
+
+        .responsive-table td.actions-cell a,
+        .responsive-table td.actions-cell button {
+            @apply ml-0 inline-flex flex-1 items-center justify-center whitespace-nowrap px-3 py-2;
+        }
+    }
+}

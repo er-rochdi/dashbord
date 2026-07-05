@@ -1,7 +1,9 @@
 <?php
 
-test('the application returns a successful response', function () {
-    $response = $this->get('/');
+test('the root route redirects to the dashboard', function () {
+    $this->get('/')->assertRedirect('/dashboard');
+});
 
-    $response->assertStatus(200);
+test('the dashboard requires authentication', function () {
+    $this->get('/dashboard')->assertRedirect('/login');
 });
